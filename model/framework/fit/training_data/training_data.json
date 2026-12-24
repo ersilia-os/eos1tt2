@@ -1,0 +1,93 @@
+{
+  "eos_id": "eos1tt2",
+  "slug": "mole-embeddings",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "These are the weights of the smaller model used in the paper's ablation studies, not of the main model pretrained on about 842 million molecules, which was never released. Molecules in the TDC ADMET test sets were removed before pretraining; the list of removed molecules was not published.",
+  "licence_note": "Both datasets derive from ChEMBL (CC-BY-SA-3.0): GuacaMol from ChEMBL 24, whose figshare deposit states CC BY 4.0, and the bioactivity set from ChEMBL 20.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "guacamol-v1-train",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "GuacaMol v1 training set, derived from ChEMBL 24; figshare 7322228, file guacamol_v1_train.smiles (md5 05ad85d871958a05c02ab51a4fde8530)",
+      "n_compounds": 1273104,
+      "label_origin": "none",
+      "negatives": "none",
+      "reason_code": "public_dataset",
+      "reason": "Public file of 62 MB on figshare, so it is linked.",
+      "dataset_url": "https://ndownloader.figshare.com/files/13612760",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://figshare.com/articles/dataset/GuacaMol_Training_SMILES/7322228",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "checkpoint name MolE_GuacaMol_27113.ckpt; the first author's reply in github.com/recursionpharma/mole_public issue 2 (the released model is 'pretrained on GuacaMol and ChEMBL (1.2 million molecules)' and is the one used for the ablation studies); Mendez-Lucio et al. 2024 (doi:10.1038/s41467-024-53751-y), Methods; file downloaded, md5 and row count checked (2026-12-24)",
+      "confidence": "high",
+      "note": "First pretraining step: the model learns to predict the atom environment of radius 2 around masked atoms, computed from the molecule. n_compounds is the published file; the model saw fewer molecules, because those in the TDC ADMET test sets were removed (number not given for this dataset). The paper validated on 79,568 molecules that it calls the GuacaMol test set; that is the size of the GuacaMol validation file (the test file has 238,706). The list of input atom types also uses ZINC20."
+    },
+    {
+      "name": "chembl20-1310-assays",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "ChEMBL 20 bioactivity benchmark of Mayr et al. 2018 (456,331 compounds, 1,310 assays), as distributed by Hu et al. 2020 in chem_dataset.zip, folder dataset/chembl_filtered/raw",
+      "n_compounds": 456331,
+      "label_type": "binarised",
+      "label_rule": "1,310 ChEMBL assays; active at 10^-5.5 M (about 3.2 uM) or lower, inactive at 10^-4.5 M (about 32 uM) or higher, or from ChEMBL's activity comment; values in between are weak labels, split at 10 uM",
+      "cut_chosen_by": "authors",
+      "label_origin": "measured",
+      "negatives": "measured",
+      "reason_code": "public_dataset",
+      "reason": "Public dataset, so it is linked. The zip is 2.5 GB and also holds other datasets.",
+      "dataset_url": "https://snap.stanford.edu/gnn-pretrain/data/chem_dataset.zip",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about#data-licensing",
+      "data_license_basis": "database-terms",
+      "evidence": "model/checkpoints/MolE_GuacaMol_27113.ckpt, read without unpickling: classifier head of 1310 x 768, and an optimiser at step 60,000 with learning rate 5e-6, the values the paper gives for the supervised step; Mendez-Lucio et al. 2024, Methods, Table 3 and Supplementary Table S8; compound and assay lists inside the zip counted (456,331 and 1,310); cuts read in createTrainTable.R of github.com/ml-jku/lsc",
+      "confidence": "high",
+      "note": "Second and last pretraining step. The authors removed about 9,900 molecules found in the TDC ADMET test sets. The paper gives about 456,000 molecules, the size before removal, so most likely about 446,000 were used. The paper does not say whether the weak labels were used. The processed folder of the zip (430,710 molecules) is a different selection, made by Hu et al. for their own test sets. Original source: http://bioinf.jku.at/research/lsc/index.html"
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "pointers only",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "GuacaMol train and ChEMBL 1,310-task set; nothing stored"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "licence",
+      "decision": "CC-BY-4.0, note ChEMBL",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "GuacaMol row; ChEMBL row CC-BY-SA-3.0"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 collection record (README, provenance.csv and an older training_data.json)",
+    "collected": "December 2026",
+    "converted": "2026-12-24"
+  }
+}
